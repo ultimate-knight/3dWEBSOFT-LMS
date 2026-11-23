@@ -228,6 +228,7 @@ useEffect(() => {
 
     // Stable dimensions and text rendering
     minHeight: "14mm",
+    
     padding: "4px 16px",
     lineHeight: "1.4",
     boxSizing: "border-box",

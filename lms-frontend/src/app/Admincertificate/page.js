@@ -34,6 +34,7 @@ export default function Attendance() {
   const fileInputRef=useRef(null)
   const [data,setData]=useState([])
   const [ider,setIder]=useState(null)
+  const [search,setSearch]=useState("")
   const [loadrer,setLoader]=useState(false)
    {/* name,gender,parent,issue_date,joining_date,leaving_date,grade,exam_label,course_name */}
   const [attend,setAttend]=useState([])
@@ -239,6 +240,8 @@ console.log("FORMDATA:", [...data.entries()])
     })
   }
 
+  let gergal=dataslice.filter(x=>x.name.toLowerCase().includes(search))
+
   {/* name,gender,parent,issue_date,joining_date,leaving_date,grade,exam_label,course_name */}
   
   return (
@@ -246,11 +249,12 @@ console.log("FORMDATA:", [...data.entries()])
         
           <AdminSidebar/>
           <div className="flex z-50 pt-10 flex-col flex-1 min-w-0 w-full bg-gray-200  min-h-screen items-start justify-start  ">
-            <div className="ml-auto p-5">          
+            <div className="ml-auto p-5 flex gap-5 justify-between w-full">  
+              <input value={search} onChange={(e)=>setSearch(e.target.value)} placeholder="enter ur candidate name..." className="border-1 p-2 border-black w-full rounded-lg"/>        
                 <button
           type="button"
           onClick={handleLogout}
-          className="px-3 py-3 cursor-pointer w-full max-w-[100px] bg-blue-500 text-center rounded-xl font-bold text-white"
+          className="px-3 py-3 cursor-pointer w-full max-w-[300px]  bg-blue-500 text-center rounded-xl font-bold text-white"
         >
           Logout
         </button>
@@ -274,7 +278,7 @@ console.log("FORMDATA:", [...data.entries()])
                     <form onSubmit={handleSubmit} className="grid grid-cols-2 gap-x-5 gap-y-6 w-full">
                       <div className="flex flex-col gap-2">
                       <label>Name</label>
-                      <input value={formdata.name} onChange={(e)=>setFormdata({...formdata,name:e.target.value})} placeholder="name" className="border-1 border-black p-1 rounded-lg" required/>
+                      <input value={formdata.name} onChange={(e)=>setFormdata({...gergal,name:e.target.value})} placeholder="name" className="border-1 border-black p-1 rounded-lg" required/>
                       </div>
                       <div className="flex flex-col gap-2">
                       <label>Gender</label>
@@ -393,7 +397,7 @@ setPhotopreview(
                                  </div>
                                  {
 
-                                    dataslice.map(x=>(
+                                    gergal.map(x=>(
                                       
                                      
                                         <div key={x.id} className="grid p-2 bg-green-600 min-w-screen font-medium flex flex-col items-center  grid-cols-[70px_180px_150px_150px_120px_140px_140px_220px] gap-4  ">
@@ -411,7 +415,9 @@ setPhotopreview(
                                         </Link>
                                         <div className="flex gap-3 w-[800px]">
                                             <button onClick={()=>deleterg(x.id)} className="w-full max-w-[100px] cursor-pointer p-1 text-center bg-red-600 rounded-lg text-white font-bold">Delete</button>
-                                            {x.id===ider?<button onClick={()=>Editer(x)} className=" w-full max-w-[100px]  p-2 bg-blue-600 rounded-lg text-white cursor-pointer font-bold">Update</button>:<button onClick={()=>setIder(x.id)} className="max-w-[500px] h-auto p-2 bg-blue-600 rounded-lg text-white cursor-pointer font-bold">Edit</button>}
+                                            {/* {x.id===ider?<button onClick={()=>Editer(x)} className=" w-full max-w-[100px]  p-2 bg-blue-600 rounded-lg text-white cursor-pointer font-bold">Update</button>:<button onClick={()=>setIder(x.id)} className="max-w-[500px] h-auto p-2 bg-blue-600 rounded-lg text-white cursor-pointer font-bold">Edit</button>} */}
+                                            <Link href={`/Editer/${x.id}`} className="max-w-[500px] h-auto p-2 bg-blue-600 rounded-lg text-white cursor-pointer font-bold">Edit</Link>
+                                            <Link href={`/Detaileder/${x.id}`} className="bg-blue-600 cursor-pointer p-2 rounded-lg font-bold">Details</Link>
                                         </div>
                                      </div>
 

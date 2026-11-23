@@ -1390,7 +1390,7 @@ app.put("/certificate/:id",(req,res)=>{
    for(const columns of affectedcolumns){
     if(req.body[columns]!==undefined){
         updates.push(`${columns}=?`)
-        if(columns==="subjects" || "project"){
+        if(columns==="subjects" || columns==="project"){
             values.push(JSON.stringify(req.body[columns]))
         }else{
         values.push(req.body[columns])
