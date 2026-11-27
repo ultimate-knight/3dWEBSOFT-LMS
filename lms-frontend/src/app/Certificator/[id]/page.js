@@ -277,7 +277,7 @@ useEffect(() => {
     crossOrigin="anonymous"
     />)}
                         <div className="flex min-w-0 text-[13px] flex-col text-left  gap-[1.5mm]">
-                        <p className=":w-[50vw]">{data.gender==="female"?"D/O":"S/O"} <span className="font-bold">{data.parent}</span>  has been awarded with <span className="font-bold uppercase">{data.course_name}  {data.course_name==="Tailoring" || data.course_name==="Beautician"?"( course )":"( 1 month On Job Training Program )"}</span> certificate after
+                        <p className=":w-[50vw]">{data.gender==="female"?"D/O":"S/O"} <span className="font-bold">{data.parent}</span>  has been awarded with <span className="font-bold uppercase">{data.course_name}  {data.course_name==="Tailoring" || data.course_name==="Basic Computers" || data.course_name==="Beautician"?"( course )":`( ${data.course_name==="Basic Computers"?2:1} ${data.course_name==="Basic Computers"?"2 month course":"1 month on job training program"})`}</span> certificate after
 completing the curriculum from our company at <span className="font-bold">3DWEBSOFT FOUNDATION (IC :
 IID26036205</span>) during <span className="font-bold">{data.joining_date.slice(0,10)}</span> To <span className="font-bold">{data.leaving_date.slice(0,10)}</span> with grade <span className="font-bold">{data.grade}</span> and were given under
 our regular supervision.</p>
