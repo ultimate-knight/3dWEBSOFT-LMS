@@ -215,29 +215,47 @@ console.log("FORMDATA:", [...data.entries()])
   }
 
   function addsubject(){
-    setFormdata({
-      ...formdata,
+    setFormdata(current=>({
+      ...current,
       subjects:[
-        ...formdata.subjects,
+        ...(Array.isArray(current.subjects) ? current.subjects : []),
         {
           subject_name:"",
           theory_marks:"",
-          practical_marks:""
+          pratical_marks:""
         }
       ]
-    })
+    }))
   }
 
   function addproject(){
-    setFormdata({
-      ...formdata,
+    setFormdata(current=>({
+      ...current,
       project:[
-        ...formdata.project,
+        ...(Array.isArray(current.project) ? current.project : []),
         {
           project_name:""
         }
       ]
-    })
+    }))
+  }
+
+  function updateSubject(index, field, value){
+    setFormdata(current=>({
+      ...current,
+      subjects:(Array.isArray(current.subjects) ? current.subjects : []).map((subject,i)=>
+        i===index ? {...subject,[field]:value} : subject
+      )
+    }))
+  }
+
+  function updateProject(index, value){
+    setFormdata(current=>({
+      ...current,
+      project:(Array.isArray(current.project) ? current.project : []).map((project,i)=>
+        i===index ? {...project,project_name:value} : project
+      )
+    }))
   }
 
   let gergal=dataslice.filter(x=>x.name.toLowerCase().includes(search))
@@ -326,15 +344,15 @@ console.log("FORMDATA:", [...data.entries()])
                       <input value={formdata.exam_label} onChange={(e)=>setFormdata({...formdata,exam_label:e.target.value})} className="border-1 w-full border-black p-1 rounded-lg" type="text" placeholder="exam" required/>
                       <div  className={`flex flex-col gap-6 w-full ${formdata.photo?"mt-40":""}`}>
                       {
-                        formdata.subjects.map((x,index)=>(
+                        (Array.isArray(formdata.subjects) ? formdata.subjects : []).map((x,index)=>(
                           
                             <div key={index} className="flex flex-col gap-5 border-1 border-black rounded-2xl p-4 w-[203%] rounded-lg">
                                 <p className="font-bold">Subject:{index+1}</p>
                                 <div className="flex flex-col gap-2">
-                                  <input type="text" value={x.subject_name} onChange={(e)=>{const updatedsubjects=[...formdata.subjects];updatedsubjects[index].subject_name=e.target.value;setFormdata({...formdata,subjects:updatedsubjects})}} className="border-1 w-full border-black p-2 text-black rounded-lg" placeholder="write subject name"/>
+                                  <input type="text" value={x.subject_name} onChange={(e)=>updateSubject(index,"subject_name",e.target.value)} className="border-1 w-full border-black p-2 text-black rounded-lg" placeholder="write subject name"/>
                                   <div className="flex flex-col gap-2 w-full">
-                                  <input type="text" value={x.pratical_marks} onChange={(e)=>{const updatedsubjects=[...formdata.subjects];updatedsubjects[index].pratical_marks=e.target.value;setFormdata({...formdata,subjects:updatedsubjects})}} className="border-1 w-full border-black p-2 text-black rounded-lg" placeholder="write practical marks"/>
-                                  <input type="text" value={x.theory_marks} onChange={(e)=>{const updatedsubjects=[...formdata.subjects];updatedsubjects[index].theory_marks=e.target.value;setFormdata({...formdata,subjects:updatedsubjects})}} className="border-1 border-black w-full p-2 text-black rounded-lg" placeholder="write theory marks"/>
+                                  <input type="text" value={x.pratical_marks} onChange={(e)=>updateSubject(index,"pratical_marks",e.target.value)} className="border-1 w-full border-black p-2 text-black rounded-lg" placeholder="write practical marks"/>
+                                  <input type="text" value={x.theory_marks} onChange={(e)=>updateSubject(index,"theory_marks",e.target.value)} className="border-1 border-black w-full p-2 text-black rounded-lg" placeholder="write theory marks"/>
                                   </div>
                                 </div>
                             </div>
@@ -342,12 +360,12 @@ console.log("FORMDATA:", [...data.entries()])
                         ))
                       }
                       {
-                        formdata.project.map((x,index)=>(
+                        (Array.isArray(formdata.project) ? formdata.project : []).map((x,index)=>(
                           
                             <div key={index} className="flex flex-col gap-5 border-1 border-black rounded-2xl p-4 w-[203%] rounded-lg">
                                 <p className="font-bold">project:{index+1}</p>
                                 <div className="flex flex-col gap-2">
-                                  <input type="text" value={x.project_name} onChange={(e)=>{const updatedprojects=formdata.project.map((x,i)=>i===index?{...x,project_name:e.target.value}:x);setFormdata({...formdata,project:updatedprojects})}} className="border-1 w-full border-black p-2 text-black rounded-lg" placeholder="write project name"/>
+                                  <input type="text" value={x.project_name} onChange={(e)=>updateProject(index,e.target.value)} className="border-1 w-full border-black p-2 text-black rounded-lg" placeholder="write project name"/>
                                 
                                 </div>
                             </div>
