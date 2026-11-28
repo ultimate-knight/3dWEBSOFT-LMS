@@ -217,11 +217,11 @@ useEffect(() => {
 
 
   return (
-    <div className="flex flex-col gap-1 bg-white items-center  relative text-black p-15 min-w-screen overflow-hidden min-h-screen font-sans">
+    <div className="flex flex-col gap-1 bg-white items-center  relative text-black  min-w-screen overflow-hidden  p-5 min-h-screen font-sans">
             <button type="button" onClick={downloadpdf} className=" cursor-pointer absolute right-10 bg-red-500 text-yellow-400 border-2 border-yellow-500  p-2 rounded-lg font-bold ">Download pdf</button>
               
                {data && (
-                    <div key={data.id} ref={certificateref}  className="relative flex flex-col items-center border-2 border-black rounded-lg w-[210mm] text-black min-h-[296.5mm] p-[5mm] gap-[3mm] bg-white box-border">
+                    <div key={data.id} ref={certificateref}  className="relative  flex flex-col items-center border-2 border-black rounded-lg w-[210mm] text-black min-h-[296.5mm] p-[5mm] gap-[3mm] bg-white box-border">
                       <div className="w-0 h-0 border-l-[160px] border-l-transparent border-r-[160px] absolute -left-[27.5mm]  -top-[6.5mm] border-r-transparent border-b-[160px] border-blue-900 rounded-b-[200px] rotate-[-45deg]"></div>
                         <div className="absolute inset-0 z-50 pointer-events-none z-0 pointer-events-none flex items-center   justify-center">
                 <img src="/computer12.jpeg" className="w-[700px] h-auto rounded-2xl opacity-10 "/>
@@ -276,8 +276,8 @@ useEffect(() => {
     className="w-[35mm] rounded-lg border-1 border-black object-cover rounded-2xl h-[38mm]"
     crossOrigin="anonymous"
     />)}
-                        <div className="flex min-w-0 text-[13px] flex-col text-left  gap-[1.5mm]">
-                          <p className="w-[50vw]">
+                        <div className="flex min-w-0 text-[13px] flex-col text-left p-1    gap-[2mm]">
+                          <p className="w-[45vw]">
   {data.gender === "female" ? "D/O" : "S/O"}{" "}
   <span className="font-bold">{data.parent}</span>{" "}
   has been awarded a{" "}

@@ -402,7 +402,7 @@ setPhotopreview(
                       </div>
                     </form>
                   </div>
-                                    <div className="overflow-x-auto flex flex-col border-1 border-black  text-white bg-green-900 pb-6 w-[90vw]  justify-between gap-y-7">
+                                    <div className="overflow-x-auto flex flex-col border-1 border-black  text-white bg-gray-800 pb-6 w-[90vw]  justify-between gap-y-7">
                                  <div className="grid  grid-cols-[70px_180px_150px_150px_120px_170px_140px_220px] text-white p-2  bg-black min-w-screen   gap-4">
                                     <p className="font-extrabold ">S.No.</p>
                                     <p className="font-extrabold ">Name</p>
@@ -418,7 +418,7 @@ setPhotopreview(
                                     gergal.map(x=>(
                                       
                                      
-                                        <div key={x.id} className="grid p-2 bg-green-600 min-w-screen font-medium flex flex-col items-center  grid-cols-[70px_180px_150px_150px_120px_140px_140px_220px] gap-4  ">
+                                        <div key={x.id} className="grid p-2 bg-white text-black  min-w-screen font-medium flex flex-col items-center  grid-cols-[70px_180px_150px_150px_120px_140px_140px_220px] gap-4  ">
                                         
                                         <p className="w-full max-w-[10vw]">{x.id}</p>
                                         {x.id===ider?<input type="text" className="border-1 border-black break-words p-1 rounded-lg  text-black" value={x.name} onChange={(e)=>{const newdata=data.map(row=>row.id===x.id?{...row,name:e.target.value}:row);setData(newdata)}}/>:<p className="block truncate">{x.name}</p>}
@@ -435,7 +435,7 @@ setPhotopreview(
                                             <button onClick={()=>deleterg(x.id)} className="w-full max-w-[100px] cursor-pointer p-1 text-center bg-red-600 rounded-lg text-white font-bold">Delete</button>
                                             {/* {x.id===ider?<button onClick={()=>Editer(x)} className=" w-full max-w-[100px]  p-2 bg-blue-600 rounded-lg text-white cursor-pointer font-bold">Update</button>:<button onClick={()=>setIder(x.id)} className="max-w-[500px] h-auto p-2 bg-blue-600 rounded-lg text-white cursor-pointer font-bold">Edit</button>} */}
                                             <Link href={`/Editer/${x.id}`} className="max-w-[500px] h-auto p-2 bg-blue-600 rounded-lg text-white cursor-pointer font-bold">Edit</Link>
-                                            <Link href={`/Detaileder/${x.id}`} className="bg-blue-600 cursor-pointer p-2 rounded-lg font-bold">Details</Link>
+                                            <Link href={`/Detaileder/${x.id}`} className="bg-blue-600 cursor-pointer p-2 rounded-lg text-white font-bold">Details</Link>
                                         </div>
                                      </div>
 
@@ -445,16 +445,8 @@ setPhotopreview(
 
 </div>
 
-<div className="flex gap-3 items-center overflow-auto justify-center">
+<div className="flex gap-3 min-w-full pl-80 items-center overflow-auto justify-center">
   <button disabled={currentpage===1} onClick={()=>setCurrentpage(prev=>Math.max(prev-1,1))} className="text-gray-500 border-1 border-black p-2 font-bold cursor-pointer hover:bg-blue-500 hover:text-white rounded-lg">previous</button>
-  {/* {
-  Array.from({length:totalpages},(_,i)=>i+1).map((page)=>(
-    <div className="flex gap-2" key={page} >
-        <button className={`${currentpage===page?"bg-blue-600 px-5 py-2 rounded-lg text-white":"hover:bg-gray-400 px-5 py-2 border-1 border-black rounded-lg text-black"}`} onClick={()=>setCurrenpage(page)}>{page}</button>
-    </div>
-  )
-  )
-} */}
 
 {
   Array.from({length:totalpages},(_,i)=>i+1).map((page)=>(
