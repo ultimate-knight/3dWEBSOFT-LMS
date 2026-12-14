@@ -3,7 +3,6 @@ import { useState, useEffect,useRef } from "react"
 import { useParams } from "next/navigation"
 import api from "@/lib/page"
 import { fetchStudentStats } from "@/lib/stats"
-import { handleBuildComplete } from "next/dist/build/adapter/build-complete"
 
 export default function Certificator() {
   const [stats, setStats] = useState(null)
