@@ -3,6 +3,7 @@ import { useState, useEffect,useRef } from "react"
 import { useParams } from "next/navigation"
 import api from "@/lib/page"
 import { fetchStudentStats } from "@/lib/stats"
+import { handleBuildComplete } from "next/dist/build/adapter/build-complete"
 
 export default function Certificator() {
   const [stats, setStats] = useState(null)
@@ -223,7 +224,7 @@ useEffect(() => {
                {data && (
                     <div key={data.id} ref={certificateref}  className="relative  flex flex-col items-center border-2 border-black rounded-lg w-[210mm] text-black min-h-[296.5mm] p-[5mm] gap-[3mm] bg-white box-border">
                       <div className="w-0 h-0 border-l-[160px] border-l-transparent border-r-[160px] absolute -left-[27.5mm]  -top-[6.5mm] border-r-transparent border-b-[160px] border-blue-900 rounded-b-[200px] rotate-[-45deg]"></div>
-                        <div className="absolute inset-0 z-50 pointer-events-none z-0 pointer-events-none flex items-center   justify-center">
+                        <div  className="absolute inset-0 z-50 pointer-events-none z-0 pointer-events-none flex items-center   justify-center">
                 <img src="/computer12.jpeg" className="w-[700px] h-auto rounded-2xl opacity-10 "/>
                 </div>
                     <img src="/computer12.jpeg" className="w-[35mm] h-auto"/>
@@ -289,14 +290,12 @@ useEffect(() => {
         ? "(2-month course)"
         : "(1-month on-the-job training program)"}
   </span>{" "}
-  certificate after
-                        {/* <p className=":w-[50vw]">{data.gender==="female"?"D/O":"S/O"} <span className="font-bold">{data.parent}</span>  has been awarded with <span className="font-bold uppercase">{data.course_name}  {data.course_name==="Tailoring" || data.course_name==="Basic Computers" || data.course_name==="Beautician"?"( course )":`( ${data.course_name==="Basic Computers"?2:1} ${data.course_name==="Basic Computers"?"2 month course":"1 month on job training program"})`}</span> certificate after */}
-completing the curriculum from our company at <span className="font-bold">3DWEBSOFT FOUNDATION (IC :
+  certificate after completing the curriculum from our company at <span className="font-bold">3DWEBSOFT FOUNDATION (IC :
 IID26036205</span>) during <span className="font-bold">{data.joining_date.slice(0,10)}</span> To <span className="font-bold">{data.leaving_date.slice(0,10)}</span> with grade <span className="font-bold">{data.grade}</span> and were given under
 our regular supervision.</p>
 <p className=":w-[50vw]">{data.gender==="female"?"She":"He"} has successfully completed the prescribed curriculum under the regular supervision and guidance of the institute and has demonstrated satisfactory performance throughout the course.</p>
 <p className=":w-[50vw]">In recognition of {data.gender==="female"?"her":"his"} successful completion and performance, {data.gender==="female"?"She":"He"} has been awarded with grade <span className="font-bold">{data.grade}.</span></p>
-<p>{data.gender==="female"?"She":"He"} has completed the following project successfully during his tenure in  our <span className="font-bold">On Job Training Program</span>.</p>
+<p>{data.gender==="female"?"She":"He"} has completed the following project successfully during {data.gender==="female"?"her":"his"} tenure in  our <span className="font-bold">{data.course_name==="Tailoring" || "Basic Computers" || "Beautician"?"Training Program":"On Job Training Program"}</span>.</p>
 {
   project.map((x,index)=>(
     <ul key={index} className="text-center flex flex-col items-start justify-center font-bold">

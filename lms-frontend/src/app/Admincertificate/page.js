@@ -445,7 +445,7 @@ setPhotopreview(
 
 </div>
 
-<div className="flex gap-3 min-w-full pl-80 items-center overflow-auto justify-center">
+<div className="flex gap-3 max-w-full w-full  overflow-x-auto">
   <button disabled={currentpage===1} onClick={()=>setCurrentpage(prev=>Math.max(prev-1,1))} className="text-gray-500 border-1 border-black p-2 font-bold cursor-pointer hover:bg-blue-500 hover:text-white rounded-lg">previous</button>
 
 {
